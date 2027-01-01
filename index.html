@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SOY - Đồ ăn ngon online | Ăn vặt, bánh, đồ uống, đồ nhà làm</title>
+  <meta name="description" content="SOY bán đồ ăn vặt, bánh, đồ uống và đồ nhà làm. Xem món, đặt hàng và được tư vấn trực tiếp qua Zalo.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SOY - Đồ ăn ngon online">
+  <meta property="og:description" content="Ăn vặt, bánh, đồ uống và đồ nhà làm. Đặt qua Zalo.">
+  <meta name="theme-color" content="#23301f">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('soy_theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="loader" class="loader" aria-hidden="true"><span class="bean"></span><strong>SOY</strong></div>
+  <a class="skip" href="#san-pham">Bỏ qua đến sản phẩm</a>
+
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a class="logo" href="#trang-chu"><img src="assets/icons/favicon.svg" alt="" width="36" height="36"><span>SOY</span></a>
+      <nav class="nav" id="nav" aria-label="Điều hướng chính">
+        <a href="#trang-chu">Trang chủ</a>
+        <a href="#san-pham">Sản phẩm</a>
+        <a href="#danh-muc">Danh mục</a>
+        <a href="#gioi-thieu">Giới thiệu</a>
+        <a href="#lien-he">Liên hệ</a>
+      </nav>
+      <div class="header__actions">
+        <button type="button" class="icon-btn" id="searchBtn" aria-label="Tìm kiếm"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <button type="button" class="icon-btn" data-theme-toggle></button>
+        <button type="button" class="icon-btn" id="cartBtn" aria-label="Giỏ hàng"><i class="fa-solid fa-bag-shopping"></i><b class="badge-count" id="cartCount" hidden>0</b></button>
+        <a class="btn btn--dark btn--sm admin-link" href="admin.html" aria-label="Quản trị"><i class="fa-solid fa-user-gear"></i><span>Quản trị</span></a>
+        <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Mở menu" aria-expanded="false" aria-controls="nav"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="trang-chu">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <h1><span>Đói bụng?</span> <span>Buồn miệng?</span> <span>Có <em>SOY</em> lo.</span></h1>
+          <p>Đồ ăn vặt, bánh ngọt, đồ uống và gia vị nhà làm. Thèm món nào, nhắn Zalo, shop xác nhận và giao cho bạn.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#san-pham">Khám phá sản phẩm <i class="fa-solid fa-arrow-right"></i></a>
+            <button type="button" class="btn btn--ghost" data-contact>Liên hệ ngay</button>
+          </div>
+        </div>
+        <div class="hero__art"><img src="assets/images/hero.svg" alt="Sữa đậu nành, bánh kem, bánh quy và hạt điều của SOY" width="800" height="760"></div>
+      </div>
+    </section>
+
+    <section class="section container" id="danh-muc">
+      <h2 class="reveal">Hôm nay ăn gì?</h2>
+      <div class="categories reveal" id="categories"></div>
+    </section>
+
+    <section class="section container" id="san-pham">
+      <h2 class="reveal">Thực đơn</h2>
+      <div class="toolbar">
+        <label class="search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input type="search" id="searchInput" placeholder="Tìm theo tên hoặc mã..." aria-label="Tìm sản phẩm"></label>
+        <select id="sortSelect" aria-label="Sắp xếp">
+          <option value="default">Đề xuất</option>
+          <option value="newest">Mới nhất</option>
+          <option value="price-asc">Giá tăng dần</option>
+          <option value="price-desc">Giá giảm dần</option>
+        </select>
+      </div>
+      <div class="chips" id="tagChips">
+        <button type="button" class="chip is-active" data-tag="all" aria-pressed="true">Tất cả</button>
+        <button type="button" class="chip" data-tag="isNew" aria-pressed="false">Mới</button>
+        <button type="button" class="chip" data-tag="featured" aria-pressed="false">Nổi bật</button>
+        <button type="button" class="chip" data-tag="bestSeller" aria-pressed="false">Bán chạy</button>
+      </div>
+      <p class="muted" id="resultCount" aria-live="polite"></p>
+      <div class="grid" id="productGrid"></div>
+      <div class="center"><button type="button" class="btn btn--ghost" id="loadMore" hidden>Xem thêm</button></div>
+    </section>
+
+    <section class="section about" id="gioi-thieu">
+      <div class="container about__grid">
+        <img class="reveal" src="assets/images/about.svg" alt="Minh họa người bán bên kệ hàng SOY" width="800" height="800" loading="lazy">
+        <div class="reveal">
+          <h2>Chuyện của SOY</h2>
+          <p>SOY lấy tên từ hạt đậu nành: nhỏ, quen thuộc mà làm được nhiều món ngon. Shop bắt đầu từ mong muốn đơn giản: bán những món mà chính người bán cũng muốn ăn.</p>
+          <ul class="values">
+            <li><i class="fa-solid fa-seedling"></i><div><h3>Giá trị kinh doanh</h3><p>Ghi rõ thành phần, giá rõ ràng, không ép mua.</p></div></li>
+            <li><i class="fa-solid fa-shield-halved"></i><div><h3>Cam kết chất lượng</h3><p>Đóng gói kỹ. Món hỏng, đổ vỡ hoặc giao sai được đổi hoặc hoàn tiền.</p></div></li>
+            <li><i class="fa-solid fa-truck-fast"></i><div><h3>Chính sách bán hàng</h3><p>Xác nhận đơn, phí ship và thời gian giao qua Zalo trước khi bạn thanh toán.</p></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="danh-gia">
+      <h2 class="reveal">Khách hàng nói gì</h2>
+      <p class="muted">Nội dung minh họa, chưa phải đánh giá của khách hàng thật.</p>
+      <div class="reviews reveal" id="reviews"></div>
+    </section>
+
+    <section class="section container contact" id="lien-he">
+      <div class="reveal">
+        <h2>Nhắn cho SOY</h2>
+        <p>Điền vài dòng, web sẽ soạn sẵn tin nhắn để bạn gửi qua Zalo.</p>
+        <p><a class="contact__phone" href="tel:0369029971"><i class="fa-solid fa-phone"></i> 0369 029 971</a></p>
+      </div>
+      <form class="form reveal" id="contactForm" novalidate>
+        <label>Họ tên<input name="name" autocomplete="name" maxlength="60"><small data-error="name"></small></label>
+        <label>Số điện thoại<input name="phone" type="tel" autocomplete="tel" maxlength="15"><small data-error="phone"></small></label>
+        <label>Email (không bắt buộc)<input name="email" type="email" autocomplete="email" maxlength="80"><small data-error="email"></small></label>
+        <label>Nội dung<textarea name="message" rows="4" maxlength="500"></textarea><small data-error="message"></small></label>
+        <button class="btn btn--primary" type="submit">Soạn tin gửi Zalo</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <a class="logo" href="#trang-chu"><img src="assets/icons/favicon.svg" alt="" width="36" height="36"><span>SOY</span></a>
+        <p>Personal Shop - Online Store.</p>
+      </div>
+      <div>
+        <h3>Liên hệ</h3>
+        <p><i class="fa-solid fa-phone"></i> <a href="tel:0369029971">0369 029 971</a></p>
+        <p><i class="fa-solid fa-comment-dots"></i> <a href="https://zalo.me/0369029971" target="_blank" rel="noopener">Zalo: 0369 029 971</a></p>
+        <p><i class="fa-brands fa-facebook"></i> <span id="fbSlot">Facebook: đang cập nhật</span></p>
+        <p><i class="fa-solid fa-location-dot"></i> <span id="addressSlot">Địa chỉ: đang cập nhật</span></p>
+      </div>
+      <div>
+        <h3>Chính sách</h3>
+        <p><button type="button" class="link" data-policy="privacy">Chính sách bảo mật</button></p>
+        <p><button type="button" class="link" data-policy="returns">Chính sách đổi trả</button></p>
+      </div>
+    </div>
+    <p class="container footer__copy">© <span id="year"></span> SOY. Bản quyền thuộc về SOY.</p>
+  </footer>
+
+  <a class="zalo-float" href="https://zalo.me/0369029971" target="_blank" rel="noopener" aria-label="Chat Zalo với SOY">
+    <span class="zalo-float__tip">Chat với chúng tôi</span>
+    <span class="zalo-float__icon">Zalo</span>
+  </a>
+  <button type="button" class="to-top" id="toTop" aria-label="Về đầu trang"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <dialog class="modal modal--product" id="productModal" aria-label="Chi tiết sản phẩm">
+    <button type="button" class="icon-btn modal__close" data-close aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button>
+    <div id="productDetail"></div>
+  </dialog>
+
+  <dialog class="drawer" id="cartDrawer" aria-labelledby="cartTitle">
+    <div class="drawer__head"><h2 id="cartTitle">Giỏ hàng</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="drawer__body" id="cartItems"></div>
+    <div class="drawer__foot" id="cartFooter">
+      <p class="total"><span>Tổng tạm tính</span><strong id="cartTotal">0₫</strong></p>
+      <button type="button" class="btn btn--primary btn--block" id="checkoutBtn">Đặt hàng qua Zalo</button>
+      <button type="button" class="link" id="cartClear">Xóa toàn bộ giỏ</button>
+    </div>
+  </dialog>
+
+  <dialog class="modal modal--small" id="messageModal" aria-labelledby="messageTitle">
+    <h3 id="messageTitle">Gửi tin nhắn qua Zalo</h3>
+    <p>Zalo không cho web điền sẵn tin nhắn. Bấm nút dưới để sao chép, rồi dán vào khung chat.</p>
+    <textarea id="messageText" rows="8" aria-label="Nội dung tin nhắn"></textarea>
+    <div class="modal__actions">
+      <button type="button" class="btn btn--ghost" data-close>Đóng</button>
+      <button type="button" class="btn btn--ghost" id="copyOnly">Chỉ sao chép</button>
+      <button type="button" class="btn btn--primary" id="copyAndOpen">Sao chép &amp; mở Zalo</button>
+    </div>
+  </dialog>
+
+  <dialog class="modal modal--small" id="policyModal" aria-labelledby="policyTitle">
+    <h3 id="policyTitle"></h3>
+    <div id="policyBody"></div>
+    <div class="modal__actions"><button type="button" class="btn btn--primary" data-close>Đã hiểu</button></div>
+  </dialog>
+
+  <noscript><p style="padding:2rem;text-align:center">Vui lòng bật JavaScript để xem sản phẩm, hoặc nhắn Zalo 0369029971.</p><style>.loader{display:none}</style></noscript>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/published-data.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

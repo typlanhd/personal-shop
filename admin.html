@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Quản trị - SOY</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('soy_theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <main class="login" id="loginView" hidden>
+    <form class="form login__card" id="loginForm" novalidate>
+      <a class="logo" href="index.html"><img src="assets/icons/favicon.svg" alt="" width="36" height="36"><span>SOY</span></a>
+      <h1 id="loginTitle">Đăng nhập quản trị</h1>
+      <p class="muted" id="loginHint"></p>
+      <label>Tài khoản<input name="username" autocomplete="username" maxlength="30"></label>
+      <label>Mật khẩu
+        <span class="password"><input name="password" type="password" autocomplete="current-password" maxlength="64">
+          <button type="button" class="icon-btn" data-toggle-password aria-label="Hiện mật khẩu"><i class="fa-solid fa-eye"></i></button></span></label>
+      <label id="confirmField" hidden>Nhập lại mật khẩu<input name="confirm" type="password" autocomplete="new-password" maxlength="64"></label>
+      <button class="btn btn--primary btn--block" type="submit" id="loginButton">Đăng nhập</button>
+      <a class="link center" href="index.html">← Về cửa hàng</a>
+    </form>
+  </main>
+
+  <div id="adminView" hidden>
+    <header class="header">
+      <div class="container header__inner">
+        <a class="logo" href="index.html"><img src="assets/icons/favicon.svg" alt="" width="36" height="36"><span>SOY</span></a>
+        <div class="header__actions">
+          <span class="muted admin-user" id="adminUser"></span>
+          <button type="button" class="icon-btn" data-theme-toggle></button>
+          <a class="icon-btn" href="index.html" target="_blank" aria-label="Xem cửa hàng"><i class="fa-solid fa-store"></i></a>
+          <button type="button" class="btn btn--ghost btn--sm" id="logoutBtn">Đăng xuất</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container admin">
+      <section aria-label="Thống kê">
+        <div class="stats" id="stats"></div>
+        <div class="panel"><h2>Sản phẩm theo danh mục</h2><div class="chart" id="chart"></div></div>
+      </section>
+
+      <section class="panel" aria-label="Quản lý sản phẩm">
+        <div class="panel__head">
+          <h2>Sản phẩm</h2>
+          <button type="button" class="btn btn--primary btn--sm" id="addBtn"><i class="fa-solid fa-plus"></i> Thêm sản phẩm</button>
+        </div>
+        <label class="search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="adminSearch" placeholder="Tìm theo tên hoặc mã..." aria-label="Tìm sản phẩm"></label>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>ID</th><th>Hình ảnh</th><th>Tên sản phẩm</th><th>Mã</th><th>Danh mục</th><th>Giá bán</th><th>Tồn kho</th><th>Trạng thái</th><th>Ngày tạo</th><th>Thao tác</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Dữ liệu">
+        <h2>Xuất bản và sao lưu</h2>
+        <p class="muted">Thay đổi chỉ nằm trên trình duyệt này. Để khách thấy, bấm "Xuất bản", chép file tải về đè lên js/published-data.js rồi đăng web lại.</p>
+        <div class="data-actions">
+          <button type="button" class="btn btn--dark btn--sm" id="publishBtn"><i class="fa-solid fa-rocket"></i> Xuất bản</button>
+          <button type="button" class="btn btn--ghost btn--sm" id="exportBtn"><i class="fa-solid fa-download"></i> Sao lưu JSON</button>
+          <label class="btn btn--ghost btn--sm"><i class="fa-solid fa-upload"></i> Khôi phục JSON<input type="file" id="importFile" accept=".json,application/json" hidden></label>
+          <button type="button" class="btn btn--danger btn--sm" id="resetBtn">Đặt lại dữ liệu</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="modal" id="formModal" aria-labelledby="formTitle">
+    <button type="button" class="icon-btn modal__close" id="formClose" aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button>
+    <h3 id="formTitle">Thêm sản phẩm</h3>
+    <form class="form form--grid" id="productForm" novalidate>
+      <label>Tên sản phẩm *<input name="name" maxlength="120"></label>
+      <label>Mã sản phẩm *<input name="code" maxlength="30"></label>
+      <label>Danh mục *<select name="category"></select></label>
+      <label>Tồn kho *<input name="stock" type="number" min="0" step="1"></label>
+      <label>Giá gốc (₫) *<input name="price" type="number" min="1000" step="1000"></label>
+      <label>Giá khuyến mãi (₫)<input name="salePrice" type="number" min="0" step="1000" placeholder="Để trống nếu không giảm"></label>
+      <div class="wide">
+        <strong>Hình ảnh (tối đa 5)</strong>
+        <div class="image-list" id="imageList"></div>
+        <div class="image-add">
+          <label class="btn btn--ghost btn--sm"><i class="fa-solid fa-image"></i> Tải ảnh lên<input type="file" id="imageFile" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden></label>
+          <input id="imageUrl" placeholder="hoặc dán link ảnh https://..." aria-label="Link ảnh">
+          <button type="button" class="btn btn--dark btn--sm" id="imageUrlBtn">Thêm link</button>
+        </div>
+      </div>
+      <label class="wide">Mô tả ngắn *<input name="shortDesc" maxlength="160"></label>
+      <label class="wide">Mô tả chi tiết<textarea name="description" rows="4"></textarea></label>
+      <label>Thành phần & thông tin<textarea name="specs" rows="4" placeholder="Mỗi dòng: Tên: Giá trị"></textarea></label>
+      <label>Đặc điểm nổi bật<textarea name="features" rows="4" placeholder="Mỗi dòng một ý"></textarea></label>
+      <label>Chính sách đổi trả<textarea name="warranty" rows="3"></textarea></label>
+      <label>Bảo quản & cách dùng<textarea name="usage" rows="3"></textarea></label>
+      <fieldset class="wide checks">
+        <label><input type="checkbox" name="featured"> Nổi bật</label>
+        <label><input type="checkbox" name="isNew"> Mới</label>
+        <label><input type="checkbox" name="bestSeller"> Bán chạy</label>
+        <label><input type="checkbox" name="visible"> Hiển thị trên cửa hàng</label>
+      </fieldset>
+      <p class="wide form-error" id="formError" role="alert"></p>
+      <div class="wide modal__actions">
+        <button type="button" class="btn btn--ghost" id="cancelBtn">Hủy</button>
+        <button type="button" class="btn btn--ghost" id="previewBtn"><i class="fa-solid fa-eye"></i> Xem trước</button>
+        <button type="submit" class="btn btn--primary">Lưu sản phẩm</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal modal--small" id="previewModal" aria-label="Xem trước sản phẩm">
+    <div id="preview"></div>
+    <div class="modal__actions"><button type="button" class="btn btn--primary" data-close>Đóng xem trước</button></div>
+  </dialog>
+
+  <script src="js/utils.js"></script>
+  <script src="js/published-data.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
